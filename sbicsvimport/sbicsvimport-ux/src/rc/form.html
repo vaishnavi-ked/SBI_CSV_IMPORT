@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <title>SBI DC Data Input</title>
+    <!-- Custom fonts for this template-->
+    <!-- Custom styles for this template-->
+
+    <link href="Public/css/sb-admin-2.min.css" rel="stylesheet" />
+    <link href="Public/css/custom.css" rel="stylesheet" type="text/css" />
+
+    <style>
+        /* RESET RULES */
+        :root {
+            --white: #afafaf;
+            --red: #e31b23;
+            --bodyColor: #292a2b;
+            --borderFormEls: hsl(0, 0%, 10%);
+            --bgFormEls: hsl(0, 0%, 14%);
+            --bgFormElsFocus: hsl(0, 7%, 20%);
+        }
+        .sidebar-brand {
+            background-image: url('public/img/sbi-logo-sbi-icon-free-free-vector.jpg');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        input,
+        select,
+        textarea,
+        button {
+            font-family: inherit;
+            font-size: 100%;
+        }
+
+        select {
+            appearance: none;
+        }
+
+        select::-ms-expand {
+            display: none;
+        }
+
+        select:-moz-focusring {
+            color: transparent !important;
+            text-shadow: 0 0 0 var(--white);
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        body {
+            font: 18px/1.5 "Open Sans", sans-serif;
+            background: var(--bodyColor);
+            color: var(--white);
+            margin: 1.5rem 0;
+        }
+
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* FORM ELEMENTS */
+        .my-form h1 {
+            margin-bottom: 1.5rem;
+        }
+
+        .my-form li,
+        .my-form .grid > *:not(:last-child) {
+            margin-bottom: 1.5rem;
+        }
+
+        .my-form select,
+        .my-form input,
+        .my-form textarea,
+        .my-form button {
+            width: 100%;
+            line-height: 1.5;
+            padding: 15px 10px;
+            border: 1px solid var(--borderFormEls);
+            color: var(--white);
+            background: var(--bgFormEls);
+            transition: background-color 0.3s cubic-bezier(0.57, 0.21, 0.69, 1.25),
+            transform 0.3s cubic-bezier(0.57, 0.21, 0.69, 1.25);
+        }
+
+        .my-form textarea {
+            height: 170px;
+        }
+
+        .my-form ::placeholder {
+            color: inherit;
+            opacity: 1;
+        }
+
+        .my-form select:focus,
+        .my-form input:focus,
+        .my-form textarea:focus,
+        .my-form button:enabled:hover,
+        .my-form button:focus,
+        .my-form input[type="checkbox"]:focus + label {
+            background: var(--bgFormElsFocus);
+        }
+
+        .my-form select:focus,
+        .my-form input:focus,
+        .my-form textarea:focus {
+            transform: scale(1.02);
+        }
+
+        .my-form *:required,
+        .my-form select {
+            background-repeat: no-repeat;
+            background-position: center right 12px;
+            background-size: 15px 15px;
+        }
+
+        .my-form *:required {
+            background-image: url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/162656/asterisk.svg);
+        }
+
+        .my-form select {
+            background-image: url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/162656/down.svg);
+        }
+
+        .my-form *:disabled {
+            cursor: default;
+            filter: blur(2px);
+            opacity: 0.6;
+        }
+
+        /* FORM BTNS */
+        .my-form .required-msg {
+            display: none;
+            background: url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/162656/asterisk.svg);
+            padding-left: 20px;
+        }
+
+        .my-form .btn-grid {
+            position: relative;
+            overflow: hidden;
+            transition: filter 0.2s;
+        }
+
+        .my-form button {
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* CUSTOM CHECKBOX */
+        .my-form input[type="checkbox"] {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .my-form input[type="checkbox"] + label {
+            position: relative;
+            display: inline-block;
+            padding-left: 2rem;
+            transition: background 0.3s cubic-bezier(0.57, 0.21, 0.69, 1.25);
+        }
+
+        .my-form input[type="checkbox"] + label::before,
+        .my-form input[type="checkbox"] + label::after {
+            content: '';
+            position: absolute;
+        }
+
+        .my-form input[type="checkbox"] + label::before {
+            left: 0;
+            top: 6px;
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--white);
+        }
+
+        .my-form input[type="checkbox"]:checked + label::before {
+            background: var(--red);
+        }
+
+        .my-form input[type="checkbox"]:checked + label::after {
+            left: 7px;
+            top: 7px;
+            width: 6px;
+            height: 14px;
+            border-bottom: 2px solid var(--white);
+            border-right: 2px solid var(--white);
+            transform: rotate(45deg);
+        }
+
+        /* MQ */
+        @media screen and (min-width: 600px) {
+            .my-form .grid {
+                display: grid;
+                grid-gap: 1.5rem;
+            }
+
+            .my-form .grid-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .my-form .grid-3 {
+                grid-template-columns: auto auto auto;
+                align-items: center;
+            }
+
+            .my-form .grid > *:not(:last-child) {
+                margin-bottom: 0;
+            }
+
+            .my-form .required-msg {
+                display: block;
+            }
+        }
+
+        @media screen and (min-width: 541px) {
+            .my-form input[type="checkbox"] + label::before {
+                top: 50%;
+                transform: translateY(-50%);
+            }
+
+            .my-form input[type="checkbox"]:checked + label::after {
+                top: 3px;
+            }
+        }
+
+        .popup{
+            width: 400px;
+            background: #fff;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            padding: 0 30px 30px;
+            color: #333;
+            border-radius: 4px;
+            display:none;
+            z-index: 10000;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+        }
+        .popup img{
+            width: 100px;
+            margin-top: -15%;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        .popup h2{
+            font-size: 38px;
+            font-weight: 500;
+            margin: 30px 0 10px;
+        }
+        .popup button{
+            width: 100%;
+            margin-top: 30px;
+            padding: 10px 0;
+            background: #6fd649;
+            color: #fff;
+            border: 0;
+            outline: none;
+            border-radius: 4px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .csv-upload label {
+            margin-right: 4px;
+        }
+
+        .csv-upload input {
+            margin-left: 0;
+        }
+
+        #success-popup button {
+            background: #28a745;
+        }
+
+        #error-popup button {
+            background: #dc3545;
+        }
+
+        #confirm-popup button {
+            font-size: 16px;
+        }
+
+        #confirm-popup button#confirm-yes {
+            background: #28a745;
+        }
+
+        #confirm-popup button#confirm-no {
+            background: #dc3545;
+        }
+
+        #detailed-error-popup div#detailed-error-message {
+            max-height: 300px;
+            overflow-y: auto;
+            text-align: left;
+            background: #f8f8f8;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            border: 1px solid #ddd;
+            color: #333;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+        .close-btn:hover {
+            color: #333;
+        }
+
+        input:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+         #authButton {
+    background: #1cc88a;
+    color: #fff;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-left: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+#authButton:hover {
+    background: #17a673;
+}
+
+    </style>
+</head>
+
+<body id="page-top" class="page-overview sidebar-toggled">
+
+<!-- Page Wrapper -->
+<div id="wrapper">
+    <!-- Sidebar -->
+    <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion toggled" id="accordionSidebar">
+        <!-- Sidebar - Brand -->
+        <div class="sidebar-brand d-flex align-items-center justify-content-center">
+            <!--<img src="Public/img/sbi-logo-sbi-icon-free-free-vector.jpg" alt="logo" id="logo" />-->
+        </div>
+        <!-- Divider -->
+        <hr class="sidebar-divider my-0" />
+        <li class="nav-item active">
+            <a class="nav-link" href="form.html">
+                <i class="fa-solid fa-rectangle-list"></i>
+                <span>Form</span></a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="index.html">
+                <i class="fas fa-fw fa-table"></i>
+                <span>Rack Monitoring</span></a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="dashboard.html">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Reports And Trends</span></a>
+        </li>
+        <!-- Divider -->
+        <hr class="sidebar-divider d-none d-md-block" />
+        <!-- Sidebar Toggler (Sidebar) -->
+        <div class="text-center d-none d-md-inline">
+            <button class="rounded-circle border-0" id="sidebarToggle"></button>
+        </div>
+    </ul>
+    <!-- End of Sidebar -->
+    <!-- Content Wrapper -->
+    <div id="content-wrapper" class="d-flex flex-column">
+        <!-- Main Content -->
+        <div id="content">
+            <!-- Topbar -->
+            <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                <!-- Sidebar Toggle (Topbar) -->
+                <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                    <i class="fa fa-bars"></i>
+                </button>
+                <!-- Topbar Navbar -->
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item dropdown no-arrow">
+                        <a class="nav-link dropdown-toggle" href="#">
+                            <img class="img-scnd-logo" src="Public/img/kedlogo.png" />
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link bell-container" href="#">
+                            <i class="fa-solid fa-bell fa-2x"></i>
+                            <span class="notification-badge">4</span>
+                        </a>
+                    </li>
+                </ul>
+                <button id="authButton" onclick="handleAuth()">Login</button>
+            </nav>
+            <!-- End of Topbar -->
+            <!-- Begin Page Content -->
+            <div class="container-fluid">
+                <!-- Page Heading -->
+                <form class="my-form" name="contact-form" id="contact-form">
+                    <div class="container-fluid">
+                        <h1>Fill Up The Details</h1>
+                        <ul>
+                            <li>
+                                <div class="grid grid-2">
+                                    <input type="text" id="dc-name" value="SBI DC" readonly placeholder="SBI DC">
+                                    <div style="position: relative; width: 100%;">
+                                        <input type="text" id="server-hall-input" list="server-hall-list" placeholder="Type or select Server Hall">
+                                        <datalist id="server-hall-list">
+                                            <!-- Dynamically populated from server - no static options -->
+                                        </datalist>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="grid grid-2">
+                                    <div style="position: relative; width: 100%;">
+                                        <input type="text" id="row-input" list="row-list" placeholder="Type or select Row (e.g., R1)">
+                                        <datalist id="row-list">
+                                            <!-- Dynamically populated from server - no static options -->
+                                        </datalist>
+                                    </div>
+                                    <div style="position: relative; width: 100%;">
+                                        <input type="text" id="rack-input" list="rack-list" placeholder="Type or select Rack Number">
+                                        <datalist id="rack-list">
+                                            <!-- Dynamically populated from server - no static options -->
+                                        </datalist>
+                                    </div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="grid grid-2">
+                                    <input type="text" id="app-name" name="applicationName" placeholder="Application Name">
+                                    <input type="text" name="aoName" id="ao-name" placeholder="AO Name">
+                                </div>
+                            </li>
+                            <li>
+                                <div class="grid grid-2">
+                                    <input type="text" id="rated-power" placeholder="Rated Power (kW)">
+                                </div>
+                            </li>
+                            <!-- Mode Selection -->
+                            <li>
+                                <div class="grid grid-2" style="margin-bottom: 15px;">
+                                    <div style="display: flex; align-items: center; color: white;">
+                                        <input type="radio" id="mode-csv" name="inputMode" value="csv" checked style="width: auto; margin-right: 10px;">
+                                        <label for="mode-csv" style="margin: 0; color: white;">CSV Upload (Bulk Import)</label>
+                                    </div>
+                                    <div style="display: flex; align-items: center; color: white;">
+                                        <input type="radio" id="mode-manual" name="inputMode" value="manual" style="width: auto; margin-right: 10px;">
+                                        <label for="mode-manual" style="margin: 0; color: white;">Manual Entry (Single Rack)</label>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <!-- CSV Upload Section -->
+                            <li>
+                                <div class="csv-upload">
+                                    <label for="csvFile">Upload CSV File</label>
+                                    <input type="file" id="csvFile" name="csvFile" accept=".csv">
+                                </div>
+                            </li>
+                            <li>
+                                <div class="grid grid-3">
+<!--                                    <div class="required-msg">REQUIRED FIELDS</div>-->
+                                    <button class="btn-grid" type="button" id="submit">
+                                        <span class="front">SUBMIT</span>
+                                    </button>
+                                    <button class="btn-grid" type="reset">
+                                        <span class="front">RESET</span>
+                                    </button>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </form>
+            </div>
+            <!-- /.container-fluid -->
+        </div>
+        <!-- End of Main Content -->
+        <!-- Footer -->
+        <footer class="sticky-footer bg-white">
+            <div class="container my-auto">
+                <div class="copyright text-center my-auto">
+                    <span>Designed And Developed By &copy Ked Technology</span>
+                </div>
+            </div>
+        </footer>
+        <!-- End of Footer -->
+    </div>
+    <!-- End of Content Wrapper -->
+</div>
+
+<!-- Scroll to Top Button-->
+<a class="scroll-to-top rounded" href="#page-top">
+    <i class="fas fa-angle-up"></i>
+</a>
+<div id="widget" style="display:none;"></div>
+
+<!-- Custom scripts for all pages-->
+<script type="text/javascript">
+    var require = {
+        paths: {
+            "nmodule": "/module",
+            "baja": "/module/bajaScript/rc/plugin/baja",
+            "bajaScript": "/module/bajaScript/rc",
+            "bajaux": "/module/bajaux/rc",
+            "lex": "/module/js/rc/lex/lexplugin",
+            "log": "/module/js/rc/log/logPlugin",
+            "css": "/module/js/com/tridium/js/ext/require/css",
+            "jquery": "/module/js/rc/jquery/jquery",
+            "Handlebars": "/module/js/rc/handlebars/handlebars",
+            "Promise": "/module/js/rc/bluebird/bluebird",
+            "hbs": "/module/js/rc/require-handlebars-plugin/hbs",
+            "i18nprecompile": "/module/js/rc/require-handlebars-plugin/hbs/i18nprecompile",
+            "json2": "/module/js/rc/require-handlebars-plugin/hbs/json2",
+            "underscore": "/module/js/rc/underscore/underscore",
+            "dialogs": "/module/js/rc/dialogs/dialogs"
+        },
+        hbs: {
+            disableI18n: true
+        }
+    }
+</script>
+
+<!-- Load RequireJS -->
+<script type="text/javascript">
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.setAttribute("data-main", window.location.origin + "/module/sbicsvimport/rc/sbicsvimport.run.js");
+    script.src = window.location.origin + "/module/js/com/tridium/js/ext/require/require.min.js";
+    document.head.appendChild(script);
+</script>
+<!--<script type="text/javascript"-->
+<!--        data-main="/module/sbicsvimport/rc/sbicsvimport.run.js"-->
+<!--        src="/module/js/com/tridium/js/ext/require/require.min.js"></script>-->
+
+<script>
+    let isLoggedIn = false;
+
+    // Check if user session exists
+    function checkAuth() {
+        fetch(window.location.href, { credentials: "include" })
+            .then(response => {
+                if (response.status === 200) {
+                    isLoggedIn = true;
+                    document.getElementById("authButton").innerText = "Logout";
+                } else {
+                    isLoggedIn = false;
+                    document.getElementById("authButton").innerText = "Login";
+                }
+            })
+            .catch(() => {
+                isLoggedIn = false;
+                document.getElementById("authButton").innerText = "Login";
+            });
+    }
+
+    // Button click handler
+    function handleAuth() {
+        if (isLoggedIn) {
+            window.location.href = "/logout";
+        } else {
+            window.location.href = "/login";
+        }
+    }
+
+    // Run when page loads
+    window.onload = checkAuth;
+</script>
+
+</body>
+
+</html>

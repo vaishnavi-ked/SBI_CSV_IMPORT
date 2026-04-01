@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Gradle Imported" enabled="true">
+        <outputRelativeToContentRoot value="true" />
+        <option name="niagara.module.root" value="D:\Niagara Developement\SBICSVIMPORT\sbicsvimport\sbicsvimport-rt" />
+        <option name="niagara.test.roots" value="srcTest=java" />
+        <processorPath useClasspath="false">
+          <entry name="C:/Niagara/Niagara-4.14.0.162/bin/ext/nre.jar" />
+        </processorPath>
+        <module name="sbicsvimport.sbicsvimport-rt.main" />
+        <module name="sbicsvimport.sbicsvimport-rt.moduleTest" />
+      </profile>
+      <profile name="Gradle Imported" enabled="true">
+        <outputRelativeToContentRoot value="true" />
+        <option name="niagara.module.root" value="D:\Niagara Developement\SBICSVIMPORT\sbicsvimport\sbicsvimport-ux" />
+        <option name="niagara.test.roots" value="srcTest=java" />
+        <processorPath useClasspath="false">
+          <entry name="C:/Niagara/Niagara-4.14.0.162/bin/ext/nre.jar" />
+        </processorPath>
+        <module name="sbicsvimport.sbicsvimport-ux.main" />
+        <module name="sbicsvimport.sbicsvimport-ux.moduleTest" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel target="1.8" />
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="sbicsvimport.sbicsvimport-rt" options="&quot;-Aniagara.module.root=D:\Niagara Developement\SBICSVIMPORT\sbicsvimport\sbicsvimport-rt&quot; -Aniagara.test.roots=srcTest=java" />
+      <module name="sbicsvimport.sbicsvimport-rt.main" options="-profile compact3 &quot;-Aniagara.module.root=D:\Niagara Developement\SBICSVIMPORT\sbicsvimport\sbicsvimport-rt&quot; -Aniagara.test.roots=srcTest=java" />
+      <module name="sbicsvimport.sbicsvimport-rt.moduleTest" options="&quot;-Aniagara.module.root=D:\Niagara Developement\SBICSVIMPORT\sbicsvimport\sbicsvimport-rt&quot; -Aniagara.test.roots=srcTest=java" />
+      <module name="sbicsvimport.sbicsvimport-rt.test" options="&quot;-Aniagara.module.root=D:\Niagara Developement\SBICSVIMPORT\sbicsvimport\sbicsvimport-rt&quot; -Aniagara.test.roots=srcTest=java" />
+      <module name="sbicsvimport.sbicsvimport-ux" options="&quot;-Aniagara.module.root=D:\Niagara Developement\SBICSVIMPORT\sbicsvimport\sbicsvimport-ux&quot; -Aniagara.test.roots=srcTest=java" />
+      <module name="sbicsvimport.sbicsvimport-ux.main" options="-profile compact3 &quot;-Aniagara.module.root=D:\Niagara Developement\SBICSVIMPORT\sbicsvimport\sbicsvimport-ux&quot; -Aniagara.test.roots=srcTest=java" />
+      <module name="sbicsvimport.sbicsvimport-ux.moduleTest" options="&quot;-Aniagara.module.root=D:\Niagara Developement\SBICSVIMPORT\sbicsvimport\sbicsvimport-ux&quot; -Aniagara.test.roots=srcTest=java" />
+      <module name="sbicsvimport.sbicsvimport-ux.test" options="&quot;-Aniagara.module.root=D:\Niagara Developement\SBICSVIMPORT\sbicsvimport\sbicsvimport-ux&quot; -Aniagara.test.roots=srcTest=java" />
+    </option>
+  </component>
+</project>

@@ -1,0 +1,10 @@
+<types>
+  <!--com.kedtech.sbicsvimport-->
+  <type class="com.kedtech.sbicsvimport.BDcRackValueChangedExt" name="DcRackValueChangedExt"/>
+  <type class="com.kedtech.sbicsvimport.BDcHistoryExt" name="DcHistoryExt"/>
+  <type class="com.kedtech.sbicsvimport.BDcRack" name="DcRack"/>
+  <type class="com.kedtech.sbicsvimport.BDcRackCovHistoryExt" name="DcRackCovHistoryExt"/>
+  <type class="com.kedtech.sbicsvimport.BDcRackHistoryRecord" name="DcRackHistoryRecord"/>
+  <type class="com.kedtech.sbicsvimport.BPDUImporterConfig" name="PDUImporterConfig"/>
+  <type class="com.kedtech.sbicsvimport.BSbidcWidget" name="SbidcWidget"/>
+</types>

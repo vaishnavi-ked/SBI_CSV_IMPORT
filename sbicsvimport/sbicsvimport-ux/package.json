@@ -1,0 +1,32 @@
+{
+  "name": "sbicsvimport",
+  "description": "Module For CSV Import",
+  "version": "0.1.0",
+  "homepage": "",
+  "author": {
+    "name": "Vaishnavi",
+    "email": "vaishnavi.p@ked-technology.com"
+  },
+  "bugs": {
+    "url": ""
+  },
+  "engines": {
+    "node": ">= 10.22.0"
+  },
+  "scripts": {
+    "test": "grunt ci"
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.28.6",
+    "@babel/core": "^7.29.0",
+    "@babel/plugin-transform-react-jsx": "^7.28.6",
+    "@babel/preset-env": "^7.29.0",
+    "@babel/preset-react": "^7.28.5",
+    "babel-plugin-istanbul": "^4.1.3",
+    "eslint-plugin-react": "^7.20.0",
+    "grunt": "~1.0.1",
+    "grunt-contrib-less": "^2.0.0",
+    "grunt-niagara": "^2.1.0"
+  },
+  "keywords": []
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module name="sbicsvimport-uxTest" bajaVersion="0" vendor="kedtech" vendorVersion="1.0" description="Tests for module sbicsvimport-ux" preferredSymbol="sbi" nre="true" autoload="true" installable="true" buildMillis="%%BUILD_MILLIS%%" buildHost="DESKTOP-SL4SGG6" moduleName="sbicsvimportTest" runtimeProfile="ux">
+ <dependencies>
+  <dependency name="alarm-rt" vendor="Tridium" vendorVersion="4.14"/>
+  <dependency name="baja" vendor="Tridium" vendorVersion="4.14"/>
+  <dependency name="box-rt" vendor="Tridium" vendorVersion="4.14"/>
+  <dependency name="bql-rt" vendor="Tridium" vendorVersion="4.14"/>
+  <dependency name="driver-rt" vendor="Tridium" vendorVersion="4.14"/>
+  <dependency name="history-rt" vendor="Tridium" vendorVersion="4.14"/>
+  <dependency name="js-ux" vendor="Tridium" vendorVersion="4.14"/>
+  <dependency name="web-rt" vendor="Tridium" vendorVersion="4.14"/>
+  <dependency name="sbicsvimport-ux" vendor="kedtech" vendorVersion="1.0"/>
+ </dependencies>
+ <dirs/>
+ <installation/>
+</module>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app>
+    <display-name>Web Server Demo Servlets</display-name>
+
+    <servlet>
+        <servlet-name>CSVUploadHandler</servlet-name>
+        <servlet-class>com.kedtech.sbicsvimport.CSVUploadHandler</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CSVUploadHandler</servlet-name>
+        <url-pattern>/csv/upload/*</url-pattern>
+    </servlet-mapping>
+
+</web-app>

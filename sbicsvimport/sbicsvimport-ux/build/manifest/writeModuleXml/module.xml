@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module name="sbicsvimport-ux" bajaVersion="0" vendor="kedtech" vendorVersion="1.0" description="Module For CSV Import" preferredSymbol="sbi" nre="true" autoload="true" installable="true" buildMillis="%%BUILD_MILLIS%%" buildHost="DESKTOP-SL4SGG6" moduleName="sbicsvimport" runtimeProfile="ux">
+ <dependencies>
+  <dependency name="alarm-rt" vendor="Tridium" vendorVersion="4.14"/>
+  <dependency name="baja" vendor="Tridium" vendorVersion="4.14"/>
+  <dependency name="box-rt" vendor="Tridium" vendorVersion="4.14"/>
+  <dependency name="bql-rt" vendor="Tridium" vendorVersion="4.14"/>
+  <dependency name="driver-rt" vendor="Tridium" vendorVersion="4.14"/>
+  <dependency name="history-rt" vendor="Tridium" vendorVersion="4.14"/>
+  <dependency name="js-ux" vendor="Tridium" vendorVersion="4.14"/>
+  <dependency name="web-rt" vendor="Tridium" vendorVersion="4.14"/>
+ </dependencies>
+ <dirs/>
+ <installation/>
+ <types>
+  <type class="com.kedtech.sbicsvimport.BDcRackValueChangedExt" name="DcRackValueChangedExt"/>
+  <type class="com.kedtech.sbicsvimport.BDcHistoryExt" name="DcHistoryExt"/>
+  <type class="com.kedtech.sbicsvimport.BDcRack" name="DcRack"/>
+  <type class="com.kedtech.sbicsvimport.BDcRackCovHistoryExt" name="DcRackCovHistoryExt"/>
+  <type class="com.kedtech.sbicsvimport.BDcRackHistoryRecord" name="DcRackHistoryRecord"/>
+  <type class="com.kedtech.sbicsvimport.BPDUImporterConfig" name="PDUImporterConfig"/>
+  <type class="com.kedtech.sbicsvimport.BSbidcWidget" name="SbidcWidget"/>
+ </types>
+ <permissions>
+  <niagara-permission-groups type="all"/>
+  <niagara-permission-groups type="workbench"/>
+  <niagara-permission-groups type="station">
+   <req-permission>
+    <name>NETWORK_COMMUNICATION</name>
+    <purposeKey>Outside access for Driver</purposeKey>
+    <parameters>
+     <parameter name="hosts" value="*"/>
+     <parameter name="ports" value="*"/>
+     <parameter name="type" value="all"/>
+    </parameters>
+   </req-permission>
+  </niagara-permission-groups>
+ </permissions>
+</module>
